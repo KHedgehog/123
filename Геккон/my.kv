@@ -1,0 +1,577 @@
+<To_begin_screen>:
+    MDFloatLayout:
+        canvas.before:
+            Color:
+                rgba: 0.96, 0.96, 0.86, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        MDRaisedButton:
+            text: "Начать"
+            text_color: 0.1, 0.2, 0.6, 1  # Тёмно-синий
+            md_bg_color: 1, 1, 1, 1  # Белый фон
+            pos_hint: {"center_x": 0.5, "center_y": 0.5}
+            size_hint: 0.35, 0.1
+            font_size: "40sp"
+            bold: True
+            on_release: root.show_loading_screen()
+
+<GreetingScreen>:
+    MDFloatLayout:
+        canvas.before:
+            Color:
+                rgba: 0.96, 0.96, 0.86, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        CustomVideoPlayer:
+            source: 'video1.mp4'
+            state: 'play'
+            options: {'eos': 'loop'}
+            allow_stretch: True
+            size_hint: (1, 1)
+
+        ImageButton:
+            source: 'pass.png'
+            on_press: root.foopass()
+            size_hint: (.15, .15)
+            pos_hint: {'x': 0.05, "y": 0.85}
+<FirstScreen>:
+    MDFloatLayout:
+        canvas.before:
+            Color:
+                rgba: 0.96, 0.96, 0.86, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        MDLabel:
+            text: "0"
+            font_style: "H6"
+            font_size: "70sp"
+            theme_text_color: "Custom"
+            text_color: 0.1, 0.2, 0.6, 1
+            size_hint: (.3, .3)
+            pos_hint: {'x':.70, 'y':.77}
+
+        Image:
+            source: 'star.png'
+            size_hint: (.15, .15)
+            pos_hint: {'x':.80, 'y':.85}
+
+        MDLabel:
+            text: 'Меню'
+            halign: "center"
+            font_style: "H6"
+            font_size: "40sp"
+            size_hint: (.5, .25)
+            pos_hint: {'x':.25, 'y':.60}
+
+        MDFillRoundFlatButton:
+            text: 'Слоги'
+            font_style: "H6"
+            font_size: "30sp"
+            text_color: 0.1, 0.2, 0.6, 1  # Тёмно-синий (RGBA)
+            md_bg_color: 1, 1, 1, 1  # Белый фон
+            on_release: root.show_loading_screen()
+            line_color: 0.1, 0.2, 0.6, 1
+            size_hint: (.5, .15)
+            pos_hint: {'x':.15, 'y':.45}
+
+        MDFillRoundFlatButton:
+            text: 'Слова'
+            font_style: "H6"
+            font_size: "30sp"
+            text_color: 0.1, 0.2, 0.6, 1  # Тёмно-синий
+            md_bg_color: 1, 1, 1, 1  # Белый фон
+            line_color: 0.1, 0.2, 0.6, 1
+            on_press: root.manager.current = 'play'
+            size_hint: (.5, .15)
+            pos_hint: {'x':.15, 'y':.25}
+
+        MDFillRoundFlatButton:
+            text: 'Текст'
+            font_style: "H6"
+            font_size: "30sp"
+            text_color: 0.1, 0.2, 0.6, 1  # Тёмно-синий
+            md_bg_color: 1, 1, 1, 1  # Белый фон
+            line_color: 0.1, 0.2, 0.6, 1
+            on_press: root.manager.current = 'text_building'
+            size_hint: (.5, .15)
+            pos_hint: {'x':.15, 'y':.05}
+
+<SyllableScreen1>:
+    MDFloatLayout:
+        canvas.before:
+            Color:
+                rgba: 0.96, 0.96, 0.86, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+
+
+<SyllableScreen2>:
+    MDBoxLayout:
+        orientation:"vertical"
+        canvas.before:
+            Color:
+                rgba: 0.96, 0.96, 0.86, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+
+
+<Trial_versionScreen>:
+    syllable: ''
+
+    MDFloatLayout:
+        canvas.before:
+            Color:
+                rgba: 0.96, 0.96, 0.86, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        ImageButton:
+            source: 'back.png'
+            on_press: root.manager.current = 'with_hooks'
+            size_hint: (.15, .15)
+            pos_hint: {'x': 0.05, "y": 0.85}
+
+        Button:
+            text: root.syllable
+            halign: 'center'
+            font_size: '60sp'
+            pos_hint: {'center_x': 0.5, 'center_y': 0.6}
+            size_hint: (.25,.15)
+            background_color: (1, 1, 1, 1)  # Белый фон (RGBA)
+            color: (0, 0, 0, 1)  # Чёрный текст
+            bold: True  # Жирный текст (False для обычного)
+            background_normal: ''  # Убираем стандартный фон
+            canvas.before:
+                # Рисуем контур
+                Color:
+                    rgb: (0, 0, 0)  # Черный цвет
+                RoundedRectangle:
+                    pos: (self.x - 5, self.y - 5)  # Поднимаем прямоугольник
+                    size: (self.width + 10, self.height + 10)  # Увеличиваем размер для контура
+                    radius: [15]  # Закругленные углы, можно настроить
+
+        Image:
+            source: 'finger.png'
+            size_hint: (.3, .3)
+            pos_hint: {'x':.35, 'y':.2}
+
+
+<SecondScreen>:
+    MDFloatLayout:
+        canvas.before:
+            Color:
+                rgba: 0.96, 0.96, 0.86, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        ScrollView:
+            pos_hint: {"top": 0.95, "center_x": 0.5}
+            size_hint: 0.9, 0.85
+            do_scroll_x: False
+            bar_width: 8
+            bar_color: 1, 1, 1, 0.5
+
+            BoxLayout:
+                orientation: 'vertical'
+                size_hint_y: None
+                height: self.minimum_height
+                padding: "20dp"
+                spacing: "15dp"
+
+                GridLayout:
+                    cols: 2  # Две колонки
+                    spacing: "20dp"  # Расстояние между кнопками
+                    size_hint_y: None
+                    height: self.minimum_height
+                    row_default_height: "150dp"  # Высота строки
+                    col_default_width: "150dp"   # Ширина колонки
+
+                    # Первая строка (2 кнопки)
+                    ImageButton:
+                        source: 't.png'
+                        on_press: root.manager.current = 'with_sticks'
+                        size_hint: (None, None)
+                        size: "200dp", "200dp"
+                        pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+
+                    ImageButton:
+                        source: 'B.png'
+                        on_press: root.manager.current = 'with_hooks'
+                        size_hint: (None, None)
+                        size: "200dp", "200dp"
+                        pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+
+                    # Вторая строка (2 кнопки)
+                    ImageButton:
+                        source: 'x.png'
+                        size_hint: (None, None)
+                        size: "200dp", "200dp"
+                        pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+
+                    ImageButton:
+                        source: 'r.png'
+                        size_hint: (None, None)
+                        size: "200dp", "200dp"
+                        pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+
+        ImageButton:
+            source: 'back.png'
+            size_hint: (None, None)
+            size: "60dp", "60dp"
+            pos_hint: {"x": 0.02, "y": 0.02}
+            on_press: root.manager.current = 'first'
+
+<LoadingScreen>:
+    MDFloatLayout:
+        canvas.before:
+            Color:
+                rgba: 0.96, 0.96, 0.86, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Image:
+            source: 'monstrik1.png'
+        ImageButton:
+            source: 'pass.png'
+            on_press: root.foopass()
+            size_hint: (.15, .15)
+            pos_hint: {'x': 0.05, "y": 0.85}
+
+<PlayScreen>:
+    MDFloatLayout:
+        canvas.before:
+            Color:
+                rgba: 0.96, 0.96, 0.86, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        ScrollView:
+            pos_hint: {"top": 0.95, "center_x": 0.5}
+            size_hint: 0.9, 0.85
+            do_scroll_x: False
+            bar_width: 8
+            bar_color: 1, 1, 1, 0.5
+
+            BoxLayout:
+                orientation: 'vertical'
+                size_hint_y: None
+                height: self.minimum_height
+                padding: "20dp"
+                spacing: "15dp"
+
+                GridLayout:
+                    cols: 2  # Две колонки
+                    spacing: "20dp"  # Расстояние между кнопками
+                    size_hint_y: None
+                    height: self.minimum_height
+                    row_default_height: "150dp"  # Высота строки
+                    col_default_width: "150dp"   # Ширина колонки
+
+                    # Первая строка (2 кнопки)
+                    ImageButton:
+                        source: 'run.png'
+                        on_press: root.manager.current = 'syllable_builder'
+                        size_hint: (None, None)
+                        size: "200dp", "200dp"
+                        pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+
+                    ImageButton:
+                        source: 'mum.png'
+                        on_press: root.manager.current = 'with_hooks'
+                        size_hint: (None, None)
+                        size: "200dp", "200dp"
+                        pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+
+                    # Вторая строка (2 кнопки)
+                    ImageButton:
+                        source: 'cow.png'
+                        on_press: root.manager.current = 'syllable_game'
+                        size_hint: (None, None)
+                        size: "200dp", "200dp"
+                        pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+
+                    ImageButton:
+                        source: 'ellipsis.png'
+                        on_press: root.manager.current = 'with_hooks'
+                        size_hint: (None, None)
+                        size: "200dp", "200dp"
+                        pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+
+        ImageButton:
+            source: 'back.png'
+            size_hint: (None, None)
+            size: "60dp", "60dp"
+            pos_hint: {"x": 0.02, "y": 0.02}
+            on_press: root.manager.current = 'first'
+
+<SentensScreen>:
+    MDBoxLayout:
+        orientation: 'vertical'
+        padding: "20dp"
+        spacing: "20dp"
+
+        MDLabel:
+            text: "Экран 'Составляем текст \n и предложения'"
+            halign: "center"
+            font_style: "H3"
+
+        ImageButton:
+            source: 'back.png'
+            on_press: root.manager.current = 'first'
+            size_hint: (.15, .15)
+            pos_hint: {'x': 0.05, "y": 0.85}
+<DragLabel>:
+    drag_rectangle: self.x, self.y, self.width, self.height
+    drag_timeout: 10000000
+    drag_distance: 0
+
+<SyllableGameScreen>:
+    MDBoxLayout:
+        canvas.before:
+            Color:
+                rgba: 0.96, 0.96, 0.86, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        orientation: 'vertical'
+        padding: 20
+        spacing: 20
+
+        MDBoxLayout:
+            id: image_box
+            size_hint_y: 0.4
+            pos_hint: {'center_x': 0.5}
+
+        MDBoxLayout:
+            id: target_box
+            size_hint_y: 0.2
+            pos_hint: {'center_x': 0.5}
+            canvas.before:
+                Color:
+                    rgba: 0.8, 0.8, 0.8, 0.3
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+        MDBoxLayout:
+            id: syllables_box
+            size_hint_y: 0.2
+            spacing: 20
+            pos_hint: {'center_x': 0.5}
+
+        ImageButton:
+            source: 'back.png'
+            on_press: root.manager.current = 'play'
+            size_hint: (.15, .15)
+            pos_hint: {'x': 0.05, "y": 0.85}
+
+<SoundGameScreen>:
+    MDBoxLayout:
+        canvas.before:
+            Color:
+                rgba: 0.96, 0.96, 0.86, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+<CowGameScreen>:
+    MDBoxLayout:
+        canvas.before:
+            Color:
+                rgba: 0.96, 0.96, 0.86, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+
+<CowGameScreen>:
+    name: 'syllable_builder'
+
+    MDBoxLayout:
+        orientation: 'vertical'
+        padding: "20dp"
+        spacing: "20dp"
+
+        # Отображение текущего состояния слова
+        MDBoxLayout:
+            size_hint_y: None
+            height: "100dp"
+            spacing: "10dp"
+
+            MDLabel:
+                id: word_label
+                text: ""
+                font_size: "36sp"
+                halign: 'center'
+                size_hint_x: 0.8
+                text_color:(0, 0, 0, 1)
+
+            MDFloatingActionButton:
+                icon: "volume-high"
+                on_release: root.play_full_word()
+                size_hint: (None, None)
+                text_color:(0, 0, 0, 1)
+                size: "100dp", "100dp"
+
+        # Сообщение (правильно/неправильно)
+        MDLabel:
+            id: message_label
+            text: ""
+            halign: 'center'
+            font_size: "24sp"
+            size_hint_y: None
+            height: "40dp"
+            text_color: (0, 0, 0, 1)
+
+        # Выбранные слоги
+        MDBoxLayout:
+            id: selected_container
+            size_hint_y: None
+            height: "80dp"
+            spacing: "10dp"
+            padding: "10dp"
+            canvas.before:
+                Color:
+                    rgba: 0.9, 0.9, 0.9, 1
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+        # Доступные слоги
+        ScrollView:
+            MDBoxLayout:
+                id: syllables_container
+                adaptive_size: True
+                spacing: "10dp"
+                padding: "10dp"
+                size_hint_y: None
+                height: max(self.minimum_height, root.height*0.3)
+<SyllableBuilderScreen>:
+    name: 'syllable_builder'
+
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: "20dp"
+        spacing: "20dp"
+
+        MDLabel:
+            text: "Собери слово из слогов"
+            halign: "center"
+            font_style: "H5"
+            theme_text_color: "Primary"
+
+        BoxLayout:
+            size_hint_y: None
+            height: "80dp"
+            spacing: "20dp"
+
+            MDRaisedButton:
+                id: play_button
+                text: "Прослушать слово"
+                on_release: root.play_word()
+                size_hint_x: 0.7
+
+            MDRaisedButton:
+                text: "Проверить"
+                on_release: root.check_word()
+                size_hint_x: 0.3
+
+        BoxLayout:
+            id: drop_area
+            size_hint_y: None
+            height: "80dp"
+            spacing: "10dp"
+            padding: "10dp"
+            canvas.before:
+                Color:
+                    rgba: 0.9, 0.9, 0.9, 1
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+        MDLabel:
+            id: message_label
+            text: ""
+            halign: 'center'
+            font_size: "24sp"
+            size_hint_y: None
+            height: "40dp"
+
+        ScrollView:
+            MDBoxLayout:
+                id: syllables_box
+                adaptive_size: True
+                spacing: "10dp"
+                padding: "10dp"
+                size_hint_y: None
+                height: max(self.minimum_height, root.height*0.3)
+
+
+<DropArea@BoxLayout>:
+    size_hint: None, None
+    size: "300dp", "80dp"
+    spacing: "5dp"
+    padding: "5dp"
+    md_bg_color: app.theme_cls.accent_color
+    orientation: "horizontal"
+
+
+<SyllableBuilderScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: "20dp"
+        spacing: "20dp"
+
+        MDLabel:
+            text: "Собери слово из слогов"
+            halign: "center"
+            font_style: "H5"
+
+        BoxLayout:
+            size_hint_y: None
+            height: "80dp"
+            spacing: "20dp"
+
+            MDRaisedButton:
+                id: play_button
+                text: "Прослушать слово"
+                on_release: root.play_word()
+                size_hint_x: 0.7
+
+            MDRaisedButton:
+                text: "Проверить"
+                on_release: root.check_word()
+                size_hint_x: 0.3
+
+        DropArea:
+            id: drop_area
+
+        BoxLayout:
+            id: syllables_box
+            size_hint_y: None
+            height: "100dp"
+            spacing: "10dp"
+            padding: "10dp"
+
+<TextBuildingScreen>:
+    name: "text_building"
+    canvas.before:
+        Color:
+            rgba: 0.96, 0.96, 0.86, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+
